@@ -5,52 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SEALA 13 Outreach Tracker</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
   *{box-sizing:border-box}
-  body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f3f5f9;color:#1b2540}
-  header{background:#0B1A40;color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-  header h1{margin:0;font-size:20px}
-  header small{color:#D19A6B}
-  .badge{font-size:12px;padding:4px 10px;border-radius:12px;background:#D19A6B;color:#0B1A40;font-weight:600}
+  body{margin:0;font-family:'Poppins','Segoe UI',Arial,sans-serif;background:#f4f6f9;color:#1f2937}
+  header{background:#36312D;color:#fff;padding:14px 30px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.15);position:sticky;top:0;z-index:100}
+  header img{height:38px;width:auto}
+  header h1{margin:0;font-size:18px;font-weight:700}
+  header small{color:#59d8d8}
+  .badge{font-size:12px;padding:4px 12px;border-radius:20px;background:#598CD8;color:#fff;font-weight:600;margin-left:auto}
   main{padding:20px 24px}
   .cards{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-  .card{background:#fff;border-radius:8px;padding:10px 16px;min-width:110px;box-shadow:0 1px 3px #0001;border-top:3px solid #D19A6B}
-  .card b{font-size:22px;display:block}
-  .card span{font-size:12px;color:#667}
+  .card{background:#fff;border-radius:12px;padding:10px 16px;min-width:110px;box-shadow:0 4px 16px rgba(0,0,0,.06);border-top:3px solid #2FBEDA}
+  .card b{font-size:22px;display:block;color:#332a7a}
+  .card span{font-size:12px;color:#6b7280}
   .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-  .bar input,.bar select{padding:8px;border:1px solid #ccd;border-radius:6px;font-size:14px}
-  button{cursor:pointer;border:0;border-radius:6px;padding:8px 14px;font-size:14px;background:#0B1A40;color:#fff}
-  button.alt{background:#D19A6B;color:#0B1A40;font-weight:600}
-  button.ghost{background:#e6e9f2;color:#0B1A40}
-  .wrap{overflow:auto;background:#fff;border-radius:8px;box-shadow:0 1px 3px #0001;max-height:70vh}
+  .bar input,.bar select{padding:8px;border:1px solid #d5d9e6;border-radius:6px;font-size:14px;font-family:inherit}
+  button{cursor:pointer;border:0;border-radius:6px;padding:8px 14px;font-size:14px;background:#332a7a;color:#fff;font-family:inherit}
+  button.alt{background:#3A6EBC;color:#fff;font-weight:600}
+  button.ghost{background:#eef0fb;color:#332a7a}
+  .wrap{overflow:auto;background:#fff;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.05);max-height:70vh}
   table{border-collapse:collapse;width:100%;min-width:1400px}
-  th{position:sticky;top:0;background:#0B1A40;color:#fff;text-align:left;padding:8px;font-size:13px;z-index:1}
-  td{padding:4px;border-bottom:1px solid #eef0f6}
-  td input,td select{width:100%;border:1px solid transparent;background:transparent;padding:6px;font-size:13px;border-radius:4px}
-  td input:hover,td select:hover{border-color:#ccd}
-  td input:focus,td select:focus{border-color:#D19A6B;background:#fffaf5;outline:0}
+  th{position:sticky;top:0;background:#1f1b4d;color:#fff;text-align:left;padding:8px;font-size:13px;z-index:1}
+  td{padding:4px;border-bottom:1px solid #eef1f5}
+  td input,td select{width:100%;border:1px solid transparent;background:transparent;padding:6px;font-size:13px;border-radius:4px;font-family:inherit}
+  td input:hover,td select:hover{border-color:#d5d9e6}
+  td input:focus,td select:focus{border-color:#3A6EBC;background:#f0f5fc;outline:0}
   td a{text-decoration:none;font-size:15px}
-  .s-Not-started{background:#eee}.s-Drafted{background:#fff3cd}.s-Mail-sent{background:#d6e8ff}
-  .s-Invitation-scheduled,.s-Follow-up-1-scheduled{background:#fff0c2}
-  .s-Follow-up-1,.s-Follow-up-2,.s-Follow-up-3{background:#ffe0c2}.s-Replied{background:#e3d4ff}
-  .s-Interested,.s-Nominated{background:#c9f2d3}.s-Declined,.s-Bounced{background:#ffd0d0}
-  .s-Mail-not-found,.s-Address-unavailable{background:#ffd9d9}
-  .modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:10}
+  .s-Not-started{background:#e5e7eb}.s-Drafted{background:#fef3c7}.s-Mail-sent{background:#dbeafe}
+  .s-Invitation-scheduled,.s-Follow-up-1-scheduled{background:#fef3c7}
+  .s-Follow-up-1,.s-Follow-up-2,.s-Follow-up-3{background:#ffedd5}.s-Replied{background:#e0e7ff}
+  .s-Interested,.s-Nominated{background:#dcfce7}.s-Declined,.s-Bounced{background:#fee2e2}
+  .s-Mail-not-found,.s-Address-unavailable{background:#fecaca}
+  .modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:200}
   .modal.on{display:flex}
-  .box{background:#fff;border-radius:10px;padding:22px;width:min(440px,92vw)}
-  .box h3{margin:0 0 8px}
-  .box input{width:100%;padding:10px;border:1px solid #ccd;border-radius:6px;margin:8px 0}
-  .chg{background:#f3f5f9;border-radius:6px;padding:8px;font-size:13px;margin:8px 0;word-break:break-word}
+  .box{background:#fff;border-radius:12px;padding:22px;width:min(440px,92vw)}
+  .box h3{margin:0 0 8px;color:#2c2660}
+  .box input{width:100%;padding:10px;border:1px solid #d5d9e6;border-radius:6px;margin:8px 0;font-family:inherit}
+  .chg{background:#f4f6f9;border-radius:6px;padding:8px;font-size:13px;margin:8px 0;word-break:break-word}
   .row{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
-  .log{margin-top:20px;background:#fff;border-radius:8px;padding:14px;box-shadow:0 1px 3px #0001}
-  .log div{font-size:13px;padding:4px 0;border-bottom:1px solid #eef0f6}
-  .note{font-size:12px;color:#667;margin:6px 0}
+  .log{margin-top:20px;background:#fff;border-radius:12px;padding:14px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+  .log div{font-size:13px;padding:4px 0;border-bottom:1px solid #eef1f5}
+  .note{font-size:12px;color:#6b7280;margin:6px 0}
   #msg{display:none;padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:14px}
-  #msg.err{display:block;background:#ffd9d9;color:#7a0b0b}
-  #msg.info{display:block;background:#dbe9ff;color:#0B1A40}
+  #msg.err{display:block;background:#fee2e2;color:#991b1b}
+  #msg.info{display:block;background:#dbeafe;color:#1f1b4d}
 </style>
 </head>
 <body>
 <header>
+  <img src="https://images.squarespace-cdn.com/content/v1/574c0aa78259b5de6736f12f/1470221109922-VFMJ126VXU1T5MOBCUFG/Seala+Logo+White%5B4%5D.png?format=1500w" alt="SEALA Logo">
   <div><h1>SEALA 13 Outreach Tracker</h1><small>14 to 23 January 2027, Bali</small></div>
   <span class="badge" id="mode">Local mode</span>
 </header>
@@ -95,107 +98,110 @@ const FIREBASE_CONFIG = {
 };
 
 // Change this value whenever SEED changes and you want the live data replaced once.
-const DATA_VERSION="2026-11-25-87-dates26";
+const DATA_VERSION="2026-12-01-87-csv";
 
 const STATUSES=["Not started","Drafted","Mail sent","Invitation scheduled","Follow-up 1 scheduled","Follow-up 1","Follow-up 2","Follow-up 3","Replied","Interested","Nominated","Declined","Bounced","Mail not found","Address unavailable"];
 const SCHEDULED=["Invitation scheduled","Follow-up 1 scheduled"];
 const FLAGGED=["Mail not found","Address unavailable"];
 const L="https://www.linkedin.com/in/";
+const F3="Follow-up 1 sent 23 Nov. Follow-up 2 sent 26 Nov. Follow-up 3 scheduled 30 Nov.";
 const F2="Follow-up 1 sent 23 Nov. Follow-up 2 scheduled 26 Nov.";
+const F2B="Follow-up 1 sent 23 Nov. Follow-up 2 scheduled 30 Nov.";
 const FS="Follow-up 1 scheduled 26 Nov.";
-const REP="Got back to us and replied.";
+const FSENT="Follow-up 1 sent 26 Nov. Follow-up 2 scheduled 30 Nov.";
+const REP2="Got back to us and replied. Follow-up on 26 Nov. Follow-up again scheduled 30 Nov.";
+const INVF="First mail scheduled 26 Nov. Follow-up 1 scheduled 30 Nov.";
 const ADR="Mail address isn't available.";
 const MNF="Mail not found.";
-const INV="First mail scheduled 26 Nov.";
 // [name, association, country, role, email, linkedin, status, mail date, notes]
 const SEED=[
 ["Mr. Truong Gia Binh","VINASA","Vietnam","Chairman, Founder of FPT Group","binh@fpt.com.vn",L+"binh-truong-gia-9a9b2260/","Mail not found","2026-11-19",MNF],
 ["Mao Manel","CAMFEBA","Cambodia","Human Resource and Business Advisor, CKK Consulting Group","maomanel@camfeba.com",L+"mao-manel-5555kh/","Address unavailable","2026-11-19",ADR],
 ["Thomas Schings","CAFT","Cambodia","Member, Board of Directors of CAFT","thomas@caftkh.org",L+"thomasschings/","Address unavailable","2026-11-19",ADR],
 ["Bun Norin Kong","CEA","Cambodia","Chief Executive Officer, CCU Commercial Bank Plc","bunnorin.kong@ccu-bank.com / kongbunnorin@gmail.com",L+"kongbunnorin/","Mail not found","2026-11-19",MNF],
-["Long Lam","VINITO","Vietnam","Chairman, HCMC Computer Association (HCA)","long@vietnamisc.com / eventclick@gmail.com",L+"longlam/","Follow-up 1","2026-11-19",F2],
-["Tonichi Achurra-Parekh","IBPAP","Philippines","Consultant, Concentrix Philippines","tonichi.achurra-parekh@concentrix.com",L+"tonichiparekh/","Follow-up 1","2026-11-19",F2],
-["Nicki Agcaoili","IBPAP","Philippines","Chief Country Executive, Carelon Global Solutions Philippines, Inc.","nicki.agcaoili@legato.com",L+"nickiagcaoili/","Replied","2026-11-19",REP],
-["Toan Ngo","VINITO","Vietnam","President, BTZ Group","toan@vnito.org / ngovantoan@gmail.com",L+"toanngo/","Follow-up 1","2026-11-19",F2],
-["Mr. Pham Tan Cong","VINASA","Vietnam","Standing Deputy Secretary, Party Committee of Centrally-run Business's Sector","thanh.pham@saigontechnology.com",L+"thanhphamsoftware/","Replied","2026-11-19",REP],
+["Long Lam","VINITO","Vietnam","Chairman, HCMC Computer Association (HCA)","long@vietnamisc.com / eventclick@gmail.com",L+"longlam/","Follow-up 2","2026-11-19",F3],
+["Tonichi Achurra-Parekh","IBPAP","Philippines","Consultant, Concentrix Philippines","tonichi.achurra-parekh@concentrix.com",L+"tonichiparekh/","Follow-up 2","2026-11-19",F3],
+["Nicki Agcaoili","IBPAP","Philippines","Chief Country Executive, Carelon Global Solutions Philippines, Inc.","Nicki.Agcaoili@carelon.com",L+"nickiagcaoili/","Replied","2026-11-19",REP2],
+["Toan Ngo","VINITO","Vietnam","President, BTZ Group","toan@vnito.org / ngovantoan@gmail.com",L+"toanngo/","Follow-up 2","2026-11-19",F3],
+["Mr. Pham Tan Cong","VINASA","Vietnam","Standing Deputy Secretary, Party Committee of Centrally-run Business's Sector","thanh.pham@saigontechnology.com",L+"thanhphamsoftware/","Replied","2026-11-19",REP2],
 ["Sokleang Long","CAMFEBA","Cambodia","Senior Legal Officer for Corporate Registration, Hattha Bank","long.sokleang@hatthabank.com",L+"sokleang-long-707a961aa/","Address unavailable","2026-11-19",ADR],
-["Tomas Pokorny","CAFT","Cambodia","CEO and co-founding member, Pi Pay","tomas@pipay.com",L+"pokornytom/","Follow-up 1","2026-11-19",F2],
-["Ayhee Campos","IBPAP","Philippines","Country Head and Regional Delivery Center Head, Infosys BPM","marhodora_campos@infosys.com",L+"ma-rhodora-ayhee-campos-945184212/","Follow-up 1","2026-11-19",F2],
-["Hong Tran","VINITO","Vietnam","Sr. Vice President, TMA Solutions","tphong@tma.com.vn",L+"tranphuchong/","Follow-up 1","2026-11-20",F2],
+["Tomas Pokorny","CAFT","Cambodia","CEO & co-founding member - Contract, Pi Pay","tomas@pipay.com",L+"pokornytom/","Follow-up 2","2026-11-19",F3],
+["Ayhee Campos","IBPAP","Philippines","Country Head and Regional Delivery Center Head, Infosys BPM","marhodora_campos@infosys.com",L+"ma-rhodora-ayhee-campos-945184212/","Follow-up 2","2026-11-19",F3],
+["Hong Tran","VINITO","Vietnam","Sr. Vice President, TMA Solutions","tphong@tma.com.vn",L+"tranphuchong/","Follow-up 2","2026-11-20",F3],
 ["Sanjiv Gupta","IBPAP","Philippines","President and Country Head of IBM Consulting's Global Delivery Center in the Philippines of Infosys BPM","sanjiv.gupta@ibm.com / sanjiv_k_gupta@hotmail.com",L+"sanjiv-k-gupta/","Follow-up 1","2026-11-20",F2+" Role text as in sheet."],
-["An Mai","VINITO","Vietnam","President, IMT Solutions","an.mai@imt-soft.com / ansaigon@gmail.com",L+"anmai/","Follow-up 1","2026-11-20",F2],
-["Van Dang","VINITO","Vietnam","CEO, Savvycom","van.dang@savvycomsoftware.com / van.dangthi@gmail.com",L+"thanhvandang/","Follow-up 1","2026-11-20",F2],
-["Quyen Nguyen","VINITO","Vietnam","CEO, Sharework","quyen.nguyen@women-in-tech.org",L+"quyen-nguyen-sharework/","Follow-up 1","2026-11-20",F2],
+["An Mai","VINITO","Vietnam","President, IMT Solutions","an.mai@imt-soft.com / ansaigon@gmail.com",L+"anmai/","Follow-up 2","2026-11-20",F3],
+["Van Dang","VINITO","Vietnam","CEO, Savvycom","van.dang@savvycomsoftware.com / van.dangthi@gmail.com",L+"thanhvandang/","Follow-up 2","2026-11-20",F3],
+["Quyen Nguyen","VINITO","Vietnam","CEO, Sharework","quyen.nguyen@women-in-tech.org",L+"quyen-nguyen-sharework/","Follow-up 2","2026-11-20",F3],
 ["Tai Huynh","VINITO","Vietnam","CEO, Kyanon Digital","tai@agilevietnam.org / hlttai@gmail.com",L+"hlttai/","Mail not found","2026-11-20","Sent to gmail. First mail not found."],
-["Thuan Tran","VINITO","Vietnam","Regional Director of Commercial and Partnership and Country Executive Vietnam, TASConnect","thuan.tran@tasconnect.com",L+"thuan-tranthidieu/","Follow-up 1","2026-11-20",F2],
-["Piseth Sok","CAMFEBA","Cambodia","1. CEO and 2. President of 1. GGear Group, 2. Footprints International School","pisethsok@ggear.com.kh",L+"oknhapiseth/","Follow-up 1","2026-11-20",F2],
-["Sopheap Eng","CAMFEBA","Cambodia","1. Managing Director; 2. Founding Member / Council Member (part-time) of 1. Optimal P, 2. Asean Future Workforce Council (AFWC)","esopheap@yahoo.com",L+"sopheap-eng-40426449/","Follow-up 1","2026-11-20",F2],
+["Thuan Tran","VINITO","Vietnam","Regional Director of Commercial and Partnership and Country Executive Vietnam, TASConnect","thuan.tran@tasconnect.com",L+"thuan-tranthidieu/","Follow-up 2","2026-11-20",F3],
+["Piseth Sok","CAMFEBA","Cambodia","1. CEO and 2. President of 1. GGear Group, 2. Footprints International School","pisethsok@ggear.com.kh",L+"oknhapiseth/","Follow-up 2","2026-11-20",F3],
+["Sopheap Eng","CAMFEBA","Cambodia","1. Managing Director; 2. Founding Member / Council Member (part-time) of 1. Optimal P, 2. Asean Future Workforce Council (AFWC)","esopheap@yahoo.com",L+"sopheap-eng-40426449/","Follow-up 2","2026-11-20",F3],
 ["Glen de Leon","CAFT","Cambodia","Marketing and Public Relations Consultant of CAFT","glen@brixiegroup.com",L+"glenoliverdeleon/","Mail not found","2026-11-20",MNF],
 ["Ambe Tierro","IBPAP","Philippines","Country Managing Director, Accenture Technology Centers in the Philippines; Lead of Accenture in the Philippines","ambe.c.tierro@accenture.com / actierro@gmail.com",L+"ambetierro/","Follow-up 1 scheduled","2026-11-23",FS],
 ["Kaye Bondoc-De La Cruz","IBPAP","Philippines","Head, IT-BPM Group of PLDT Enterprise and PLDT Global Enterprise","kayedelacruz@pldt.com",L+"kaye-b-dela-cruz-89754b90/","Mail not found","2026-11-23",MNF],
-["David Leechiu","IBPAP","Philippines","CEO, Leechiu Property Consultants, Inc.","david@leechiu.com",L+"davidleechiu/","Follow-up 1 scheduled","2026-11-23",FS],
+["David Leechiu","IBPAP","Philippines","CEO, Leechiu Property Consultants, Inc.","david@leechiu.com",L+"davidleechiu/","Follow-up 1","2026-11-23",FSENT],
 ["Sandeep Uppal","IBPAP","Philippines","President and Chief Executive Officer, HSBC Philippines","sandeep.uppal@hsbc.com",L+"sandeep-uppal-296321/","Mail not found","2026-11-23",MNF],
-["Marlyn Montano","IBPAP","Philippines","President, Animation Council Philippines, Inc. (ACPI) / CEO","marlyn.montano@teamappinc.com",L+"marlyn-montano-451b7a3/","Follow-up 1 scheduled","2026-11-23",FS],
-["Haidee Enriquez","IBPAP","Philippines","President, Contact Center Association of the Philippines (CCAP) / CEO of MicroSourcing, Inc.","haidee@microsourcing.com",L+"enriquezhaidee/","Follow-up 1 scheduled","2026-11-23",FS],
+["Marlyn Montano","IBPAP","Philippines","President, Animation Council Philippines, Inc. (ACPI) / CEO","marlyn.montano@teamappinc.com",L+"marlyn-montano-451b7a3/","Follow-up 1","2026-11-23",FSENT],
+["Haidee Enriquez","IBPAP","Philippines","President, Contact Center Association of the Philippines (CCAP) / CEO of MicroSourcing, Inc.","haidee@microsourcing.com",L+"enriquezhaidee/","Follow-up 1","2026-11-23",FSENT],
 ["Paolo La'O","IBPAP","Philippines","Chairman, Global Capability Center Council Philippines (GC3)","paolo.lao@giccphilippines.com",L+"paololao/","Mail not found","2026-11-23",MNF],
-["Alvin Juban","IBPAP","Philippines","Chairman, Game Developers Association of the Philippines (GDAP)","alvin.juban@synergy88.media",L+"alvinjuban/","Follow-up 1 scheduled","2026-11-23",FS],
-["JL Botor","IBPAP","Philippines","President, Healthcare Information Management Association of the Philippines (HIMAP) / Country Head of Worldsource Philippines","jl.botor@sustainablebilling.com",L+"jl-botor-25832965/","Follow-up 1 scheduled","2026-11-23",FS],
-["Jonathan De Luzuriaga","IBPAP","Philippines","President, Philippine Software Industry Association (PSIA) / CEO of Spring Valley PH","jdl@springvalley.tech",L+"jonathan-de-luzuriaga-b079454/","Follow-up 1 scheduled","2026-11-23",FS],
-["Jack Madrid","IBPAP","Philippines","President and CEO of IBPAP","jackmadrid@ibpap.org",L+"jackmadrid/","Follow-up 1 scheduled","2026-11-23",FS],
+["Alvin Juban","IBPAP","Philippines","Chairman, Game Developers Association of the Philippines (GDAP)","alvin.juban@synergy88.media",L+"alvinjuban/","Follow-up 1","2026-11-23",FSENT],
+["JL Botor","IBPAP","Philippines","President, Healthcare Information Management Association of the Philippines (HIMAP) / Country Head of Worldsource Philippines","jl.botor@sustainablebilling.com",L+"jl-botor-25832965/","Follow-up 1","2026-11-23",FSENT],
+["Jonathan De Luzuriaga","IBPAP","Philippines","President, Philippine Software Industry Association (PSIA) / CEO of Spring Valley PH","jdl@springvalley.tech",L+"jonathan-de-luzuriaga-b079454/","Follow-up 1","2026-11-23",FSENT],
+["Jack Madrid","IBPAP","Philippines","President and CEO of IBPAP","jackmadrid@ibpap.org",L+"jackmadrid/","Follow-up 1","2026-11-23",FSENT],
 ["Atty. Bob Guinto","IBPAP","Philippines","Corporate Secretary, IBPAP / Managing Director of Nisce Mamuric Guinto Rivera and Alcantara Law Offices","bob.guinto@nmgra-law.com",L+"bob-guinto-44268b112/","Follow-up 1 scheduled","2026-11-23",FS],
 ["Chi Nguyen","VINITO","Vietnam","BD Director, NashTech Vietnam","chi.nguyen@nashtechglobal.com",L+"chi-nguyen-2b928813/","Mail not found","2026-11-23",MNF],
 ["Dai Tran","VINITO","Vietnam","Managing Director, KMS Technology","dai_tran@csc.co.in / daitt@yahoo.com",L+"daitt/","Mail not found","2026-11-23",MNF],
-["An Nguyen","VINITO","Vietnam","Director, Eurofins IT Delivery Center Vietnam","annguyen@eurofins.com / thaian113a@gmail.com",L+"an-nguyen-2320a127/","Follow-up 1 scheduled","2026-11-24",FS],
-["Son Pham","VINITO","Vietnam","CEO, NTQ Solution","son.pham@ntq-solution.com.vn",L+"son-pham-david-17061747/","Follow-up 1 scheduled","2026-11-24",FS],
-["Long Vuong","VINITO","Vietnam","COO, Agest Vietnam","long.vuong@agest.vn",L+"long-vuong-99085a11/","Follow-up 1 scheduled","2026-11-24",FS],
-["Thanh Tran","VINITO","Vietnam","CEO, Success Software Services","thanh.tran@successsoftware.global",L+"trancongthanh/","Follow-up 1 scheduled","2026-11-24",FS],
-["Annie Nguyen","VINITO","Vietnam","CEO, Uni8","annie@uni8.club / queenbee_an@yahoo.com",L+"annie-uni8/","Follow-up 1 scheduled","2026-11-24",FS],
-["Nhuan Lai","VINITO","Vietnam","CEO, Atalink","eric.lai@larion.com",L+"ericlai77/","Follow-up 1 scheduled","2026-11-24",FS],
-["Quang Nguyen","VINITO","Vietnam","Chairman, GITS","quang.nguyen@exe.com.vn",L+"quanghn","Follow-up 1 scheduled","2026-11-24",FS],
-["Mr. Lam Quang Nam","VINASA","Vietnam","Vice Chairman; Chairman, SSG JSC","bignam@gmail.com",L+"nam-lam-quang-2460268/","Follow-up 1 scheduled","2026-11-24",FS],
-["Mr. Ngo Dien Hy","VINASA","Vietnam","Deputy General Director, VNPT Group","ngodienhy@vnpt.vn",L+"ngohy/","Follow-up 1 scheduled","2026-11-24",FS],
-["Ms. Nguyen Thi Thu Giang","VINASA","Vietnam","Vice-Chairwoman and Secretary-General, VINASA","nttgiang@vinasa.org.vn",L+"nguyen-thi-thu-giang-479319200/","Follow-up 1 scheduled","2026-11-24",FS],
+["An Nguyen","VINITO","Vietnam","Director, Eurofins IT Delivery Center Vietnam","annguyen@eurofins.com / thaian113a@gmail.com",L+"an-nguyen-2320a127/","Follow-up 1","2026-11-24",FSENT],
+["Son Pham","VINITO","Vietnam","CEO, NTQ Solution","son.pham@ntq-solution.com.vn",L+"son-pham-david-17061747/","Follow-up 1","2026-11-24",FSENT],
+["Long Vuong","VINITO","Vietnam","COO, Agest Vietnam","long.vuong@agest.vn",L+"long-vuong-99085a11/","Follow-up 1","2026-11-24",FSENT],
+["Thanh Tran","VINITO","Vietnam","CEO, Success Software Services","thanh.tran@successsoftware.global",L+"trancongthanh/","Follow-up 1","2026-11-24",FSENT],
+["Annie Nguyen","VINITO","Vietnam","CEO, Uni8","annie@uni8.club / queenbee_an@yahoo.com",L+"annie-uni8/","Follow-up 1","2026-11-24",FSENT],
+["Nhuan Lai","VINITO","Vietnam","CEO, Atalink","eric.lai@larion.com",L+"ericlai77/","Follow-up 1","2026-11-24",FSENT],
+["Quang Nguyen","VINITO","Vietnam","Chairman, GITS","quang.nguyen@exe.com.vn",L+"quanghn","Follow-up 1","2026-11-24",FSENT],
+["Mr. Lam Quang Nam","VINASA","Vietnam","Vice Chairman; Chairman, SSG JSC","bignam@gmail.com",L+"nam-lam-quang-2460268/","Follow-up 1","2026-11-24",FSENT],
+["Mr. Ngo Dien Hy","VINASA","Vietnam","Deputy General Director, VNPT Group","ngodienhy@vnpt.vn",L+"ngohy/","Follow-up 1","2026-11-24",FSENT],
+["Ms. Nguyen Thi Thu Giang","VINASA","Vietnam","Vice-Chairwoman and Secretary-General, VINASA","nttgiang@vinasa.org.vn",L+"nguyen-thi-thu-giang-479319200/","Follow-up 1","2026-11-24",FSENT],
 ["Mr. Nguyen Tu Quang","VINASA","Vietnam","Chairman, BKAV Technology Group","lamq@bkav.com",L+"quang-l%C3%A2m-391ba8122/","Mail not found","2026-11-24",MNF+" Verify LinkedIn name."],
-["Mr. Lu Thanh Long","VINASA","Vietnam","Chairman, MISA JSC","ltlong@misa.com.vn",L+"ltlongmisa/","Follow-up 1 scheduled","2026-11-24",FS],
-["Mr. Mai Duy Quang","VINASA","Vietnam","Director, TFI Accelerator","quang@blockchain.vn / mdquang@gmail.com",L+"quangmd/","Follow-up 1 scheduled","2026-11-24",FS+" Sheet2 lists organization as ClassOn."],
-["Mr. Nguyen Hoa Binh","VINASA","Vietnam","Chairman of the Board of Directors, Nextech Group","peace@nexttech.asia / thai.hoc.nguyen@gmail.com",L+"nguyen-hoa-binh-02599815/","Follow-up 1 scheduled","2026-11-24",FS],
-["Mr. Phan The Dung","VINASA","Vietnam","General Director, RikkeiSoft","dung.phan@rikkeisoft.com",L+"phan-the-dung-02259032/","Follow-up 1 scheduled","2026-11-24",FS],
-["Mr. Dang Ngoc Bao","VINASA","Vietnam","General Director, CMC Global","dnbaovsii@gmail.com",L+"bao-dang-ngoc/","Follow-up 1 scheduled","2026-11-24",FS],
-["Mr. Nguyen Huynh Son","VINASA","Vietnam","Chairman of the Board of Directors, FSI I&T Development JSC","sonnh@fsivietnam.com.vn",L+"nguy%E1%BB%85n-h%C3%B9ng-s%C6%A1n-586b2529/","Follow-up 1 scheduled","2026-11-24",FS+" Verify LinkedIn name."],
-["Mr. Le Quang Luong","VINASA","Vietnam","General Director, Luvina JSC","lqluong@luvina.net",L+"le-luong-57212126/","Follow-up 1 scheduled","2026-11-24",FS],
-["Mr. Nguyen Ba Diep","VINASA","Vietnam","Co-Founder, M Service JSC","diepland@gmail.com",L+"mbadiep/","Follow-up 1 scheduled","2026-11-24",FS],
+["Mr. Lu Thanh Long","VINASA","Vietnam","Chairman, MISA JSC","ltlong@misa.com.vn",L+"ltlongmisa/","Follow-up 1","2026-11-24",FSENT],
+["Mr. Mai Duy Quang","VINASA","Vietnam","Director, TFI Accelerator","quang@blockchain.vn / mdquang@gmail.com",L+"quangmd/","Follow-up 1","2026-11-24",FSENT+" Sheet2 lists organization as ClassOn."],
+["Mr. Nguyen Hoa Binh","VINASA","Vietnam","Chairman of the Board of Directors, Nextech Group","peace@nexttech.asia / thai.hoc.nguyen@gmail.com",L+"nguyen-hoa-binh-02599815/","Follow-up 1","2026-11-24",FSENT],
+["Mr. Phan The Dung","VINASA","Vietnam","General Director, RikkeiSoft","dung.phan@rikkeisoft.com",L+"phan-the-dung-02259032/","Follow-up 1","2026-11-24",FSENT],
+["Mr. Dang Ngoc Bao","VINASA","Vietnam","General Director, CMC Global","dnbaovsii@gmail.com",L+"bao-dang-ngoc/","Follow-up 1","2026-11-24",FSENT],
+["Mr. Nguyen Huynh Son","VINASA","Vietnam","Chairman of the Board of Directors, FSI I&T Development JSC","sonnh@fsivietnam.com.vn",L+"nguy%E1%BB%85n-h%C3%B9ng-s%C6%A1n-586b2529/","Follow-up 1","2026-11-24",FSENT+" Verify LinkedIn name."],
+["Mr. Le Quang Luong","VINASA","Vietnam","General Director, Luvina JSC","lqluong@luvina.net",L+"le-luong-57212126/","Follow-up 1","2026-11-24",FSENT],
+["Mr. Nguyen Ba Diep","VINASA","Vietnam","Co-Founder, M Service JSC","diepland@gmail.com",L+"mbadiep/","Follow-up 1","2026-11-24",FSENT],
 ["An Ngoc Thao","VINASA","Vietnam","Deputy Secretary-General, VINASA","anngocthao@vinasa.org.vn",L+"an-thao-9934a631/","Mail not found","2026-11-24",MNF],
-["Vu Phuong Thao","VINASA","Vietnam","Director of Service and Development Department, VINASA","thaovp@vinasa.org.vn",L+"vu-thao-11553971/","Follow-up 1 scheduled","2026-11-24",FS],
-["Kieu Hong Nga","VINASA","Vietnam","Head Office Auditor, VINASA","ngakh@vinasa.org.vn","","Follow-up 1 scheduled","2026-11-24",FS+" LinkedIn not found."],
-["Cao Anh Hang","VINASA","Vietnam","Deputy Director of BDS Membership Management, VINASA","hangca@vinasa.org.vn",L+"%C3%A1nh-h%E1%BA%B1ng-cao-80a429219/","Follow-up 1 scheduled","2026-11-24",FS],
-["Nguyen Thi Manh","VINASA","Vietnam","HCMC Office Representative, VINASA","manhnt@vinasa.org.vn",L+"nguy%E1%BB%85n-th%E1%BB%8B-m%E1%BA%A1nh-03a893344/","Follow-up 1 scheduled","2026-11-24",FS],
-["Doan Thuy Ha","VINASA","Vietnam","Head of Editorial Board, Digital Life Magazine","songha@nss.vn","","Follow-up 1 scheduled","2026-11-24",FS+" LinkedIn not found."],
-["Zain Tariq","APICTA / P@SHA","Pakistan","Economy Coordinator (Manager Industry Engagement), Pakistan Software Houses Association (P@SHA)","zain@pasha.org.pk",L+"zain-tariq-a4271b186/","Replied","2026-11-19",REP],
+["Vu Phuong Thao","VINASA","Vietnam","Director of Service and Development Department, VINASA","thaovp@vinasa.org.vn",L+"vu-thao-11553971/","Follow-up 1","2026-11-24",FSENT],
+["Kieu Hong Nga","VINASA","Vietnam","Head Office Auditor, VINASA","ngakh@vinasa.org.vn","","Follow-up 1","2026-11-24",FSENT+" LinkedIn not found."],
+["Cao Anh Hang","VINASA","Vietnam","Deputy Director of BDS Membership Management, VINASA","hangca@vinasa.org.vn",L+"%C3%A1nh-h%E1%BA%B1ng-cao-80a429219/","Follow-up 1","2026-11-24",FSENT],
+["Nguyen Thi Manh","VINASA","Vietnam","HCMC Office Representative, VINASA","manhnt@vinasa.org.vn",L+"nguy%E1%BB%85n-th%E1%BB%8B-m%E1%BA%A1nh-03a893344/","Follow-up 1","2026-11-24",FSENT],
+["Doan Thuy Ha","VINASA","Vietnam","Head of Editorial Board, Digital Life Magazine","songha@nss.vn","","Follow-up 1","2026-11-24",FSENT+" LinkedIn not found."],
+["Zain Tariq","APICTA / P@SHA","Pakistan","Economy Coordinator (Manager Industry Engagement), Pakistan Software Houses Association (P@SHA)","zain@pasha.org.pk",L+"zain-tariq-a4271b186/","Replied","2026-11-19","Got back to us and replied. Meeting on 26th. Positive."],
 ["Mr. Vajeendra S Kandegamage","APICTA / BCS Sri Lanka","Sri Lanka","Immediate Past Chairman, BCS Sri Lanka Section","vajeendrak@bcssrilanka.org",L+"vajeendrask/","Follow-up 1","2026-11-19",F2],
 ["Mr. Muhammad Razan Haji Abdul Razak","APICTA / AITI","Brunei","Authority for Info-Communications Technology Industry (AITI) / Info-Comm Federation (IFB), Member (AITI)","muhd.razak@aiti.gov.bn",L+"muhd-razan-hj-abd-razak-4295aa200/","Mail not found","2026-11-19",MNF],
 ["Dr. Gansen Zhao","APICTA / SCNU","China","Professor of Computer Science, South China Normal University","gzhao@m.scnu.edu.cn",L+"zhaogansen/","Mail not found","2026-11-19",MNF],
-["Mr. Mic Suphachai Sachaphibulkij","APICTA / ATCI","Thailand","Advisor, Association of Thai ICT Industry (ATCI)","mic_ss@yahoo.com",L+"mic-sachaphibulkij-682a4410/","Follow-up 1","2026-11-19",F2],
-["Mr. Richan Shrestha","APICTA / NAS-IT","Nepal","President, Nepal Association for Software and I.T. Services Companies (NAS-IT)","richan.shrestha@quickfoxtechnologies.com",L+"richanshrestha/","Follow-up 1","2026-11-19",F2],
-["Daw Khin Aye Wyn","APICTA / MCF","Myanmar","Economy Coordinator / Secretary General, Myanmar Computer Federation (MCF)","kaw@mcf.org.mm",L+"josephinesu/","Follow-up 1","2026-11-19",F2+" Verify LinkedIn link."],
-["Mrs. Agnes Mak","APICTA / HKCS","Hong Kong","Member of Advisory Council, Hong Kong Computer Society (HKCS)","agnes@hkpc.org",L+"agnes-mak-324a1190/","Follow-up 1","2026-11-20",F2],
-["Dimas Aryo Wicaksono","APICTA / ASPILUKI","Indonesia","Economy Coordinator, Asosiasi Peranti Lunak Telematika Indonesia (ASPILUKI)","dimas.aryo@gmail.com / apictaid@gmail.com",L+"dimas-satria-wicaksono/","Follow-up 1","2026-11-20",F2+" Verify LinkedIn link."],
+["Mr. Mic Suphachai Sachaphibulkij","APICTA / ATCI","Thailand","Advisor, Association of Thai ICT Industry (ATCI)","mic_ss@yahoo.com",L+"mic-sachaphibulkij-682a4410/","Follow-up 1","2026-11-19",F2B],
+["Mr. Richan Shrestha","APICTA / NAS-IT","Nepal","President, Nepal Association for Software and I.T. Services Companies (NAS-IT)","richan.shrestha@quickfoxtechnologies.com",L+"richanshrestha/","Follow-up 1","2026-11-19",F2B],
+["Daw Khin Aye Wyn","APICTA / MCF","Myanmar","Economy Coordinator / Secretary General, Myanmar Computer Federation (MCF)","kaw@mcf.org.mm",L+"josephinesu/","Replied","2026-11-19","First mail scheduled 26 Nov. Follow-up 1 scheduled 30 Nov. Got back to us and replied 30 Nov. Verify LinkedIn link."],
+["Mrs. Agnes Mak","APICTA / HKCS","Hong Kong","Member of Advisory Council, Hong Kong Computer Society (HKCS)","agnes@hkpc.org",L+"agnes-mak-324a1190/","Follow-up 1","2026-11-20",F2B],
+["Dimas Aryo Wicaksono","APICTA / ASPILUKI","Indonesia","Economy Coordinator, Asosiasi Peranti Lunak Telematika Indonesia (ASPILUKI)","dimas.aryo@gmail.com",L+"dimas-satria-wicaksono/","Follow-up 1","2026-11-20",F2B+" Verify LinkedIn link."],
 ["Mr. Prof Cheng Kiang Farn","APICTA / TCA","Chinese Taipei","Visiting Professor, Taiwan Computer Association (TCA)","ckiangfarn@ncu.edu",L+"ck-farn-a04b5a55/","Mail not found","2026-11-20",MNF],
-["Ms. Suwipa Wanasathop","APICTA / NSTDA","Thailand","Registrar Observer, National Science and Technology Development Agency (NSTDA)","suwipa@nstda.or.th",L+"suwipa-wanasathop-1939a620a/","Follow-up 1","2026-11-20",F2+" Sheet lists a second profile: suwipa-wanasathop-84a4a257."],
-["Grace Lo","APICTA / HKCS","Hong Kong","Economy Coordinator (Executive Director), Hong Kong Computer Society (HKCS)","gracelo@hkcs.org.hk",L+"grace-lo-53299b120/","Invitation scheduled","",INV],
-["Carol Ho","APICTA / HKCS","Hong Kong","Economy Coordinator (Executive Officer), HKCS","carolho@hkcs.org.hk",L+"carol-ho-10b908230/","Invitation scheduled","",INV],
-["Joes Rina Hoendari","APICTA / ASPILUKI","Indonesia","Economy Coordinator, ASPILUKI","gm.hrd@dnet.net.id",L+"joes-rina-h-b5b816140/","Invitation scheduled","",INV],
-["Mr. Stan Singh","APICTA / PIKOM","Malaysia","PIKOM Advisor, PIKOM / MDEC","stansingh@ironhorse.asia",L+"stan-singh-81114365/","Invitation scheduled","",INV],
-["Grace Lee","APICTA / PIKOM","Malaysia","Economy Coordinator (Manager), PIKOM","grace@pikom.org.my",L+"grace-lee-3546b395/","Invitation scheduled","",INV],
-["Mr. Narayan Koirala","APICTA / NAS-IT","Nepal","Executive Member, NAS-IT","koirala@eminenceways.com",L+"narayankoirala/","Invitation scheduled","",INV],
-["Anish Shrestha","APICTA / NAS-IT","Nepal","Economy Coordinator, NAS-IT","anish@techkraftic.com",L+"anixification/","Invitation scheduled","",INV],
-["Mr. Muhammad Zohaib Khan","APICTA / P@SHA","Pakistan","APICTA Exco, Pakistan Software Houses Association (P@SHA)","zohaib@a2zcreatorz.com",L+"muhammad-zohaib-khan-8b82419/","Invitation scheduled","",INV],
-["Prof Dr Shoab Ahmad Khan","APICTA / CARE","Pakistan","CEO, CARE Pvt Ltd","shoab@case.edu.pk / kshoab@yahoo.com",L+"kshoab/","Invitation scheduled","",INV],
-["Mr. Sajjad Mustafa Syed","APICTA / ExD","Pakistan","Chairman, Excellence Delivered (ExD)","sajjad.syed@exdnow.com",L+"sajjad-syed-exd/","Invitation scheduled","",INV],
-["Ali Hasani","APICTA / P@SHA","Pakistan","Economy Coordinator (Secretary General), P@SHA","hasani@gmail.com",L+"hasani1/","Invitation scheduled","",INV],
-["Dr. Dayan Rajapakse","APICTA / FITIS","Sri Lanka","Chairman, Federation of Information Technology Industry Sri Lanka (FITIS)","dayan@esoft.lk",L+"dayan-rajapakse-94489146/","Invitation scheduled","",INV],
-["Mr. Kalinga Ihalagedara","APICTA / FITIS","Sri Lanka","President of Software Chapter, FITIS","kalingai@orelit.com",L+"kalingaihalagedara/","Invitation scheduled","",INV],
-["Rikaz Moin","APICTA / FITIS","Sri Lanka","Economy Coordinator (Vice President Software Chapter), FITIS","rikaz@dmsswt.com",L+"rikazm/","Invitation scheduled","",INV],
-["Isuru Sirinimal","APICTA / BCS Sri Lanka","Sri Lanka","Economy Coordinator, APICTA / Director of Edge Tech Innovation","isuru.sirinimal@yahoo.com",L+"isuru-sirinimal/","Invitation scheduled","",INV]
+["Ms. Suwipa Wanasathop","APICTA / NSTDA","Thailand","Registrar Observer, National Science and Technology Development Agency (NSTDA)","suwipa@nstda.or.th",L+"suwipa-wanasathop-1939a620a/","Follow-up 1","2026-11-20",F2B+" Sheet lists a second profile: suwipa-wanasathop-84a4a257."],
+["Grace Lo","APICTA / HKCS","Hong Kong","Economy Coordinator (Executive Director), Hong Kong Computer Society (HKCS)","gracelo@hkcs.org.hk",L+"grace-lo-53299b120/","Follow-up 1 scheduled","","First mail scheduled 26 Nov. Out of office till 30 Nov. Follow-up 1 scheduled 2 Dec."],
+["Carol Ho","APICTA / HKCS","Hong Kong","Economy Coordinator (Executive Officer), HKCS","carolho@hkcs.org.hk",L+"carol-ho-10b908230/","Follow-up 1 scheduled","",INVF],
+["Joes Rina Hoendari","APICTA / ASPILUKI","Indonesia","Economy Coordinator, ASPILUKI","gm.hrd@dnet.net.id",L+"joes-rina-h-b5b816140/","Follow-up 1 scheduled","",INVF],
+["Mr. Stan Singh","APICTA / PIKOM","Malaysia","PIKOM Advisor, PIKOM / MDEC","stansingh@ironhorse.asia",L+"stan-singh-81114365/","Follow-up 1 scheduled","",INVF],
+["Grace Lee","APICTA / PIKOM","Malaysia","Economy Coordinator (Manager), PIKOM","grace@pikom.org.my",L+"grace-lee-3546b395/","Replied","","First mail scheduled 26 Nov. Follow-up 1 scheduled 30 Nov. Got back to us asking to nominate someone on 1 Dec."],
+["Mr. Narayan Koirala","APICTA / NAS-IT","Nepal","Executive Member, NAS-IT","koirala@eminenceways.com",L+"narayankoirala/","Mail not found","","First mail scheduled 26 Nov. Mail not found."],
+["Anish Shrestha","APICTA / NAS-IT","Nepal","Economy Coordinator, NAS-IT","anish@techkraftic.com",L+"anixification/","Mail not found","","First mail scheduled 26 Nov. Mail not found."],
+["Mr. Muhammad Zohaib Khan","APICTA / P@SHA","Pakistan","APICTA Exco, Pakistan Software Houses Association (P@SHA)","zohaib@a2zcreatorz.com",L+"muhammad-zohaib-khan-8b82419/","Replied","","First mail scheduled 26 Nov. Follow-up 1 scheduled 30 Nov. Got back to us and replied 30 Nov."],
+["Prof Dr Shoab Ahmad Khan","APICTA / CARE","Pakistan","CEO, CARE Pvt Ltd","shoab@case.edu.pk / kshoab@yahoo.com",L+"kshoab/","Follow-up 1 scheduled","",INVF],
+["Mr. Sajjad Mustafa Syed","APICTA / ExD","Pakistan","Chairman, Excellence Delivered (ExD)","sajjad.syed@exdnow.com",L+"sajjad-syed-exd/","Follow-up 1 scheduled","",INVF],
+["Ali Hasani","APICTA / P@SHA","Pakistan","Economy Coordinator (Secretary General), P@SHA","hasani@gmail.com",L+"hasani1/","Follow-up 1 scheduled","",INVF],
+["Dr. Dayan Rajapakse","APICTA / FITIS","Sri Lanka","Chairman, ESOFT Metro Campus","dayan@esoft.lk",L+"dayan-rajapakse-94489146/","Follow-up 1 scheduled","",INVF],
+["Mr. Kalinga Ihalagedara","APICTA / FITIS","Sri Lanka","Executive Committee Member, Federation of Information Technology Industry Sri Lanka (FITIS)","kalingai@orelit.com",L+"kalingaihalagedara/","Mail not found","","First mail scheduled 26 Nov. Mail not found."],
+["Rikaz Moin","APICTA / FITIS","Sri Lanka","Economy Coordinator (Vice President Software Chapter), FITIS - Federation of Information Technology Industry Sri Lanka","rikaz@dmsswt.com",L+"rikazm/","Follow-up 1 scheduled","",INVF],
+["Isuru Sirinimal","APICTA / BCS Sri Lanka","Sri Lanka","Economy Coordinator, APICTA / Director of Edge Tech Innovation","isuru.sirinimal@yahoo.com",L+"isuru-sirinimal/","Follow-up 1 scheduled","",INVF]
 ];
 
 let db=null, leads=[], logs=[], pending=null;
@@ -299,14 +305,14 @@ function render(){
     <td><select class="s-${(l.status||"Not started").replace(/ /g,"-")}" data-id="${l.id}" data-f="status" onchange="edit(this)">${STATUSES.map(s=>`<option ${s===l.status?"selected":""}>${s}</option>`).join("")}</select></td>
     <td><input type="date" value="${esc(l.date)}" data-id="${l.id}" data-f="date" onchange="edit(this)"></td>
     <td><input value="${esc(l.notes)}" data-id="${l.id}" data-f="notes" onchange="edit(this)"></td>
-    <td style="font-size:11px;color:#667;white-space:nowrap">${l.by?esc(l.by)+"<br>"+new Date(l.at).toLocaleDateString():""}</td>
+    <td style="font-size:11px;color:#6b7280;white-space:nowrap">${l.by?esc(l.by)+"<br>"+new Date(l.at).toLocaleDateString():""}</td>
     <td><button class="ghost" onclick="del('${l.id}')">&#10005;</button></td></tr>`).join("");
   const cnt=s=>leads.filter(l=>l.status===s).length;
   const inSet=a=>leads.filter(l=>a.includes(l.status)).length;
   $("cards").innerHTML=[["Total",leads.length],["Replied",cnt("Replied")],["Scheduled",inSet(SCHEDULED)],["Address flagged",inSet(FLAGGED)],["Interested",cnt("Interested")],["Nominated",cnt("Nominated")],["Declined",cnt("Declined")]].map(c=>`<div class="card"><b>${c[1]}</b><span>${c[0]}</span></div>`).join("");
   renderLog();
 }
-function renderLog(){ $("log").innerHTML=logs.slice(0,30).map(e=>`<div><b>${esc(e.who)}</b> ${esc(e.text)} <span style="color:#889">(${new Date(e.at).toLocaleString()})</span></div>`).join("")||"<div>No changes yet.</div>"; }
+function renderLog(){ $("log").innerHTML=logs.slice(0,30).map(e=>`<div><b>${esc(e.who)}</b> ${esc(e.text)} <span style="color:#9ca3af">(${new Date(e.at).toLocaleString()})</span></div>`).join("")||"<div>No changes yet.</div>"; }
 
 function edit(el){
   const l=leads.find(x=>x.id===el.dataset.id), f=el.dataset.f;
